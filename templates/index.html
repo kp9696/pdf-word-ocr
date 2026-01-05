@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDFTOOL – CTSP</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="/static/style.css?v=13">
+    <link rel="icon" href="/static/favicon.ico">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <!-- LOGO -->
+        <img
+            src="/static/logo.png"
+            class="logo"
+            alt="CTSP Logo"
+        >
+
+        <h1>PDFTOOL – CTSP</h1>
+        <p class="subtitle">Fast • Secure • OCR Enabled</p>
+
+        <div class="divider"></div>
+
+        <!-- PDF to Word (OCR) -->
+        <form action="/pdf-to-word"
+              method="post"
+              enctype="multipart/form-data"
+              target="downloadFrame">
+
+            <h3>PDF → Word (OCR)</h3>
+
+            <label class="file-upload">
+                <input type="file"
+                       name="file"
+                       accept=".pdf"
+                       required
+                       onchange="updateFileName(this)">
+                <span class="file-label">Choose PDF file</span>
+                <div class="file-name"></div>
+            </label>
+
+            <button class="btn primary submit-btn">
+                Convert to Word
+            </button>
+        </form>
+
+        <div class="divider"></div>
+
+        <!-- Compress PDF -->
+        <form action="/compress-pdf"
+              method="post"
+              enctype="multipart/form-data"
+              target="downloadFrame">
+
+            <h3>Compress PDF</h3>
+
+            <label class="file-upload">
+                <input type="file"
+                       name="file"
+                       accept=".pdf"
+                       required
+                       onchange="updateFileName(this)">
+                <span class="file-label">Choose PDF file</span>
+                <div class="file-name"></div>
+            </label>
+
+            <select name="level" class="select">
+                <option value="screen">High Compression (Smallest Size)</option>
+                <option value="ebook" selected>Medium Compression (Recommended)</option>
+                <option value="printer">Low Compression (Better Quality)</option>
+                <option value="prepress">Best Quality (Largest Size)</option>
+            </select>
+
+            <button class="btn primary submit-btn">
+                Compress PDF
+            </button>
+        </form>
+
+        <div class="divider"></div>
+
+        <!-- Merge PDF -->
+        <form action="/merge-pdf"
+              method="post"
+              enctype="multipart/form-data"
+              target="downloadFrame">
+
+            <h3>Merge PDFs</h3>
+
+            <label class="file-upload">
+                <input type="file"
+                       name="files"
+                       accept=".pdf"
+                       multiple
+                       required
+                       onchange="updateFileName(this)">
+                <span class="file-label">Choose multiple PDF files</span>
+                <div class="file-name"></div>
+            </label>
+
+            <button class="btn primary submit-btn">
+                Merge PDFs
+            </button>
+        </form>
+
+        <p class="footer">
+            Developed & Maintained by <strong>CTSP-IT</strong><br>
+            Ciel et Terre India Solar Pvt. Ltd.
+        </p>
+
+    </div>
+</div>
+
+<!-- Hidden iframe for file downloads -->
+<iframe name="downloadFrame" style="display:none;"></iframe>
+
+<!-- File name preview script -->
+<script>
+function updateFileName(input) {
+    const wrapper = input.closest(".file-upload");
+    const fileNameDiv = wrapper.querySelector(".file-name");
+
+    if (!input.files || input.files.length === 0) {
+        fileNameDiv.textContent = "";
+        return;
+    }
+
+    if (input.files.length === 1) {
+        fileNameDiv.textContent = "📄 " + input.files[0].name;
+    } else {
+        fileNameDiv.textContent = `📄 ${input.files.length} files selected`;
+    }
+}
+</script>
+
+</body>
+</html>

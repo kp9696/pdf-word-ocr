@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pdf2docx
+pdf2image
+pytesseract
+python-docx
+pypdf
+Pillow
